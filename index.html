@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#a5e5ee" />
+    <title>Duo Aventure — À deux, c'est mieux !</title>
+  </head>
+  <body>
+    <main>
+      <div id="game" aria-label="Jeu de plateforme Duo Aventure"></div>
+      <header class="toolbar">
+        <div class="brand"><span>✦</span> Duo<b>Aventure</b><small id="level-name">1 / 3 · Le jardin des étoiles</small></div>
+        <div id="score" class="score"></div>
+        <nav aria-label="Options du jeu">
+          <button id="restart" title="Recommencer">↻ <span>Rejouer</span></button>
+          <button id="fullscreen" title="Basculer en plein écran">⛶ <span>Plein écran</span></button>
+          <button id="panel-toggle" aria-label="Afficher ou masquer les réglages caméra" aria-controls="camera-panel" aria-expanded="true">✋ <span>Caméra</span></button>
+        </nav>
+      </header>
+      <div id="announcement" role="status" aria-live="polite" hidden></div>
+      <section id="calibration-banner" aria-label="Calibrage des gestes" hidden>
+        <strong id="calibration-cue" role="status" aria-live="polite"></strong>
+        <progress id="calibration-progress" max="6" value="0" aria-label="Coups de calibrage reconnus"></progress>
+        <button id="calibration-cancel">Annuler le calibrage</button>
+      </section>
+      <aside id="camera-panel">
+        <div class="badge">LE POUVOIR DU DUO</div>
+        <h2>À toi de jouer !</h2>
+        <button id="panel-close" class="panel-close" title="Masquer ce panneau sans arrêter la caméra">✓ Masquer et jouer</button>
+        <p>Bouge un bras, ou les deux : le héros frappe <b>dans le même sens que chaque geste</b>, comme dans un miroir.</p>
+        <p>Pars avec les mains près du torse, puis tends le bras. <b>Seul l’éloignement du corps déclenche un coup</b> ; le retour est ignoré.</p>
+        <p>🟡 D = bras droit · 🔵 G = bras gauche. Le héros utilise le même côté à l’écran, même en changeant de direction.</p>
+        <div class="camera-preview"><video id="camera" autoplay muted playsinline></video><canvas id="pose-overlay" aria-hidden="true"></canvas><span id="camera-placeholder">✋<br/><small>Ton espace de magie</small></span><i id="gesture-light"></i></div>
+        <label for="camera-select">Caméra</label>
+        <select id="camera-select"><option value="">Caméra par défaut</option></select>
+        <button id="camera-toggle" class="primary">Activer la webcam</button>
+        <button id="test-attack" class="panel-close">✦ Tester l’attaque sans geste</button>
+        <p id="attack-feedback" role="status">Ce bouton vérifie le jeu, sans webcam ni calibrage.</p>
+        <p id="camera-status" role="status" aria-live="polite">La caméra est facultative. F permet déjà d’essayer l’attaque.</p>
+        <label for="gesture-mode">Directions des attaques</label>
+        <select id="gesture-mode">
+          <option value="free">Toutes les directions · conseillé</option>
+          <option value="horizontal">Gauche / droite uniquement</option>
+        </select>
+        <label for="gesture-rhythm">Rythme des coups</label>
+        <select id="gesture-rhythm">
+          <option value="rapid">⚡ Enchaînements rapides · conseillé</option>
+          <option value="careful">Un coup, puis retour au repos</option>
+        </select>
+        <button id="calibrate" class="panel-close" disabled>◎ Calibrer mes gestes</button>
+        <p id="calibration-summary">Prêt sans calibrage · en mode rapide, aucun retour au repos n’est imposé.</p>
+        <label for="sensitivity">Sensibilité des gestes</label>
+        <input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1.2" />
+        <label for="motion-meter">Mouvement · <span id="gesture-count">0 geste reconnu</span></label>
+        <meter id="motion-meter" min="0" max="1" value="0">Intensité du mouvement</meter>
+        <details open>
+          <summary>Diagnostic des gestes</summary>
+          <output id="gesture-diagnostic">Active la webcam pour voir pourquoi un geste est accepté ou refusé.</output>
+        </details>
+        <p class="privacy">🔒 Images traitées sur ce Mac, sans enregistrement ni envoi vidéo. Modèle téléchargé au premier lancement.</p>
+      </aside>
+      <footer>
+        <span><kbd>←</kbd> <kbd>→</kbd> Avancer &nbsp; <kbd>Espace</kbd> Sauter &nbsp; <kbd>F</kbd> Frapper &nbsp; <kbd>G</kbd> Deux bras</span>
+        <span id="last-action">✦ À deux, c’est mieux !</span>
+        <span id="pad-status">⌨ Clavier prêt · branchez une manette</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

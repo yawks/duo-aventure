@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+.kuana/
+.env
+.env.*
+!.env.example
+*.log
